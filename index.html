@@ -571,17 +571,18 @@ const CAT={food:["食物","var(--c-food)","#FBE3D5"],act:["活動","var(--c-act)
 const TAG={eat:["必吃","var(--t-eat)"],buy:["必買","var(--t-buy)"],shoot:["必拍","var(--t-shoot)"]};
 const CHECK="營業時間可能異動，出發前請在 Google 地圖確認";
 const DAYS=[
-{id:1,date:"2026-12-31",label:"12/31",wk:"四",title:"落地就跨年",place:"內排機場 → 飯店 → 還劍湖畔",items:[
+{id:1,date:"2026-12-31",label:"12/31",wk:"四",title:"落地就跨年",place:"內排機場 → 飯店 → Bar Hop 跨年",items:[
  {s:1,t:"20:40",e:"21:30",stay:"約 50 分",cat:"move",art:"plane",name:"抵達河內內排國際機場",vi:"Sân bay Quốc tế Nội Bài (HAN)",q:"Noi Bai International Airport",hours:"24 小時",
   desc:"入境、領行李。跨年夜旅客多，預留排隊時間。",intro:"入境時準備好護照、e-Visa 列印本和入境前申報的 QR Code。可以在機場先換一點越盾、啟用 eSIM。",tags:[]},
  {m:1,t:"21:30",how:"預約接送",dur:"車程 45–50 分",arr:"22:20",note:"機場 → 飯店，約 30 公里"},
- {s:1,t:"22:20",e:"22:35",stay:"15 分",cat:"hotel",art:"hotel",name:"飯店 Check-in、換外套",vi:"Home by La Sinfonía Đại Cồ Việt",link:"https://maps.app.goo.gl/gXS8MkDvgLxnSmH56?g_st=ic",hours:"入住時間請見訂房確認信",
-  desc:"放好行李、換外套，請接送司機在樓下等。",intro:"住宿在二徵夫人郡，離還劍湖約 3 公里。跨年夜湖邊封路，請司機直接載到管制區外圍。",tags:[]},
- {m:1,t:"22:35",how:"同一台車＋步行",dur:"車程 20–25 分＋步行 10–15 分",arr:"23:10",note:"到還劍湖管制區外圍下車，再走到酒吧"},
- {s:1,t:"23:10",e:"00:30",stay:"約 1 小時 20 分",cat:"act",art:"fireworks",book:1,name:"Terraço Sky Bar 看跨年煙火",vi:"La Sinfonía del Rey Hotel 8F · 33-35 Hàng Dầu",q:"Terraço Sky Bar Hanoi",hours:"每天 17:00–24:00（跨年夜請向店家確認）",
-  desc:"還劍湖旁的頂樓酒吧，舉杯看煙火倒數迎接 2027！",intro:"位在飯店 8 樓的露天酒吧，正對還劍湖。還劍湖是河內市中心的地標湖，湖心有一座古老的龜塔。去年河內的跨年煙火在 23:45–00:00 施放，從高處看最清楚。這間和你們住的飯店是同一集團，可以請櫃台幫忙訂位，問清楚跨年夜的套票和低消。",
-  tags:[["shoot","湖面上的跨年煙火"],["eat","跨年夜舉杯調酒"]]},
- {m:1,t:"00:30",how:"Grab 或步行",dur:"車程 15–20 分／步行 40–45 分",arr:"01:15",note:"回飯店。叫不到車就 4 人一起沿大馬路走回去"}
+ {s:1,t:"22:20",e:"22:45",stay:"25 分",cat:"hotel",art:"hotel",name:"飯店 Check-in、換外套",vi:"Home by La Sinfonía Đại Cồ Việt",link:"https://maps.app.goo.gl/gXS8MkDvgLxnSmH56?g_st=ic",hours:"入住時間請見訂房確認信",
+  desc:"放好行李、換件外套，再一起走去酒吧。",intro:"住宿在二徵夫人郡，Bar Hop 就在飯店北邊大約 600 公尺，走路就到。",tags:[]},
+ {m:1,t:"22:45",how:"步行",dur:"約 10 分",arr:"22:55",note:"飯店 → Bùi Thị Xuân 街，約 600 公尺"},
+ {s:1,t:"23:00",e:"00:45",stay:"約 1 小時 45 分",cat:"act",art:"fireworks",booked:1,name:"Bar Hop Hanoi 跨年調酒",vi:"Tầng 1 & 3, 165 P. Bùi Thị Xuân, Hai Bà Trưng",q:"Bar Hop Hanoi 165 Bùi Thị Xuân",hours:"每天 08:00–01:00",
+  desc:"已經訂好 23:00 的位子，在小酒吧裡舉杯倒數迎接 2027！",intro:"在地人很愛的小型調酒吧，白天是咖啡店，晚上做調酒。1 樓是吧台區，3 樓有露台座位。招牌是季節限定的特調，店員很會推薦，可以跟他們說喜歡的口味。早上的奶油咖啡也有名。",
+  warn:"已訂位 23:00，請準時到。店家營業到凌晨 1:00。",
+  tags:[["eat","季節特調、招牌調酒"],["shoot","3 樓露台跨年倒數"]]},
+ {m:1,t:"00:45",how:"步行",dur:"約 10 分",arr:"00:55",note:"走回飯店，約 600 公尺"}
 ]},
 {id:2,date:"2027-01-01",label:"1/1",wk:"五",title:"古城慢慢晃、吃到飽",place:"教堂區 → Hàng Mã 古街 → 週末夜市",items:[
  {m:1,t:"09:00",how:"Grab",dur:"車程 15 分",arr:"09:15",note:"飯店 → Lý Quốc Sư 街"},
@@ -691,7 +692,7 @@ function renderDates(){const sel=page==="money"?mday:day,td=tripDayIndex();
  $("#dates").innerHTML=DAYS.map((d,i)=>`<button type="button" role="tab" aria-selected="${i===sel}" class="dchip${i===sel?" on":""}${i===td?" today":""}" data-i="${i}"><b>DAY ${d.id}</b><span>${d.label}（${d.wk}）</span></button>`).join("");
  $("#dates").querySelectorAll(".dchip").forEach(b=>b.addEventListener("click",()=>{const i=+b.dataset.i;
    if(page==="money"){mday=i;renderMoney(true)}else{day=i;LS.set("day",i);if(page==="map")renderMap(true);else renderPlan(true)}
-   renderDates();const on=$("#dates .dchip.on");if(on){on.classList.add("pop");on.scrollIntoView({inline:"center",block:"nearest",behavior:"smooth"})}}))}
+   renderDates();const on=$("#dates .dchip.on");if(on){on.classList.add("pop");on.scrollIntoView({inline:"center",block:"nearest",behavior:"smooth"})}window.scrollTo({top:0,behavior:"auto"})}))}
 function tick(){renderCount();renderToday()}
 
 /* ---------- home ---------- */
@@ -815,14 +816,14 @@ async function loadWeather(){
  catch(e){$("#hwNow").textContent="目前無法取得即時天氣，請確認網路連線後重新整理。";$("#hwSrc").textContent="旅程期間先顯示往年平均參考值。"}}
 
 /* ---------- map ---------- */
-const COORDS={1:[[21.2169,105.7938],[21.00778,105.84910],[21.03100,105.85405]],
+const COORDS={1:[[21.2169,105.7938],[21.00778,105.84910],[21.01275,105.84997]],
  2:[[21.03047,105.84876],[21.02870,105.84898],[21.02881,105.84964],[21.02927,105.84929],[21.03650,105.84733],[21.03672,105.84637],[21.03401,105.84968],[21.03378,105.84568],[21.03235,105.85144],[21.03814,105.85004]],
  3:[[21.03297,105.85461],[21.03347,105.85452],[21.02141,105.82738],[21.01838,105.82833],[21.03432,105.84635],[21.03216,105.84691],[21.03105,105.85015],[21.03036,105.84423]],
  4:[[21.01358,105.84956],[21.00778,105.84910],[21.07595,105.81266],[21.2169,105.7938]]};
 let lmap=null,layer=null,mks=[];
 function pinIcon(n,color){return L.divIcon({className:"",html:`<div class="pin" style="background:${color}">${n}</div>`,iconSize:[30,30],iconAnchor:[15,15],popupAnchor:[0,-14]})}
 const HOTEL=[21.00778,105.84910];
-const SHORT={1:["內排機場","飯店入住","Terraço 跨年"],2:["Phở 10 河粉","大教堂","椰子咖啡","法國麵包","洗頭按摩","Haflington","越式煎餅","薑黃炒魚","週末夜市","同春市場"],
+const SHORT={1:["內排機場","飯店入住","Bar Hop 跨年"],2:["Phở 10 河粉","大教堂","椰子咖啡","法國麵包","洗頭按摩","Haflington","越式煎餅","薑黃炒魚","週末夜市","同春市場"],
  3:["烤肉米線","蛋咖啡","Raw Compound","Đông Các","全身按摩","牛肉拌米線","Pizza 4P's","火車街咖啡"],4:["越式粿捲","退房","Lotte Mall","內排機場"]};
 const AREA={1:["還劍湖","二徵夫人郡"],2:["舊城區","還劍湖"],3:["舊城區","棟多郡"],4:["二徵夫人郡","西湖"]};
 let mview=LS.get("mview","draw");
